@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Therapy Services | Mountain Solid Healing &amp; Wellness | Lakeville, PA</title>
+<meta name="description" content="Individual, couples, family, and group therapy for anxiety, depression, trauma, ADHD, and addiction. Evidence-based approaches including IFS, EMDR, CBT, Somatic Experiencing, and ACT in the Pocono Mountains.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+/* Therapy page — tighter spacing & upgraded aesthetics */
+.therapy-hero {
+    background: linear-gradient(135deg, var(--stone) 0%, #2c3e2d 50%, var(--stone) 100%);
+    color: var(--cream);
+    padding: 7rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.therapy-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(122,140,110,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(184,122,94,0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+.therapy-hero .section-label { color: var(--sage-light); }
+.therapy-hero .section-title { color: #fff; font-size: 3rem; margin-bottom: 0.75rem; }
+.therapy-hero .section-subtitle { color: rgba(255,255,255,0.7); max-width: 640px; margin: 0 auto; font-size: 1rem; line-height: 1.75; }
+
+/* Compact stat band variant */
+.stat-band--compact { padding: 1.5rem 2rem; gap: 1rem; }
+.stat-band--compact .stat-number { font-size: 2rem; }
+.stat-band--compact .stat-label { font-size: 0.65rem; }
+
+/* Tighter section padding throughout */
+.therapy-section { padding: 3rem 0; }
+.therapy-section .section-pad { padding: 0 3rem; }
+.therapy-section .section-label { margin-bottom: 0.5rem; }
+.therapy-section .section-title { margin-bottom: 0.5rem; }
+.therapy-section .section-subtitle { margin-bottom: 2rem; }
+
+/* Conditions grid — tighter with stronger contrast */
+.conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+.conditions-grid .image-card { min-height: 280px; border-radius: 12px; }
+.conditions-grid .image-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.15) 100%);
+    border-radius: inherit;
+    z-index: 1;
+}
+.conditions-grid .image-card-overlay { padding: 1.25rem; z-index: 2; position: relative; }
+.conditions-grid .image-card-overlay h4 { font-size: 1.2rem; margin-bottom: 0.4rem; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+.conditions-grid .image-card-overlay p { font-size: 0.82rem; line-height: 1.6; color: rgba(255,255,255,0.92); }
+.conditions-grid .card-tag { color: rgba(255,255,255,0.85); }
+
+/* Modalities — image-backed cards */
+.modality-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+.modality-card {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    min-height: 320px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.modality-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.1) 100%);
+    z-index: 1;
+}
+.modality-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(61,58,54,0.15);
+}
+.modality-card-inner {
+    position: relative; z-index: 2;
+    padding: 1.5rem;
+}
+.modality-card h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; margin-bottom: 0.4rem; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.3); }
+.modality-card p { font-size: 0.82rem; line-height: 1.65; color: rgba(255,255,255,0.88); }
+.modality-card .card-link { font-size: 0.78rem; color: var(--sage-light); text-decoration: none; font-weight: 500; }
+.modality-card .card-link:hover { color: #fff; }
+
+/* Services split blocks — tighter */
+.services-split .split-block { margin-bottom: 0; }
+.services-split .split-content h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.services-split .split-content p { font-size: 0.9rem; }
+
+/* Parallax — compact */
+.parallax-compact {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #fff;
+}
+.parallax-compact::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(44,62,45,0.75);
+}
+.parallax-compact .parallax-inner { position: relative; z-index: 1; }
+
+/* Feature row — compact */
+.feature-row--tight { gap: 1.5rem; padding: 1.5rem 0; }
+.feature-row--tight .feature-icon-item { padding: 1rem; }
+.feature-row--tight .feature-emoji { font-size: 1.5rem; }
+.feature-row--tight h4 { font-size: 0.85rem; margin-bottom: 0.25rem; }
+.feature-row--tight p { font-size: 0.78rem; }
+
+/* Photo strip — thin horizontal band */
+.photo-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    height: 180px;
+    overflow: hidden;
+}
+.photo-strip img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85) saturate(1.1);
+    transition: filter 0.4s;
+}
+.photo-strip img:hover { filter: brightness(1) saturate(1.2); }
+
+/* CTA section tighter */
+.cta-compact { padding: 3rem 2rem; }
+.cta-compact .section-title { font-size: 2rem; margin-bottom: 0.5rem; }
+.cta-compact .section-subtitle { margin-bottom: 1.25rem; }
+
+@media (max-width: 768px) {
+    .therapy-hero { padding: 6rem 1.5rem 2.5rem; }
+    .therapy-hero .section-title { font-size: 2.2rem; }
+    .conditions-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+    .conditions-grid .image-card { min-height: 240px; }
+    .modality-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+    .modality-card { min-height: 260px; }
+    .photo-strip { grid-template-columns: repeat(2, 1fr); height: 140px; }
+    .therapy-section .section-pad { padding: 0 1.5rem; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    .conditions-grid { grid-template-columns: repeat(2, 1fr); }
+    .modality-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Mountain Solid <span>Healing &amp; Wellness</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="therapy-services.html" class="active">Therapy</a></li>
+    <li><a href="psychedelic-therapy.html">Expanded States</a></li>
+    <li class="nav-dropdown">
+      <a href="general-retreats.html" class="dropdown-trigger">Retreats &#9662;</a>
+      <ul class="dropdown-menu">
+        <li><a href="general-retreats.html">General Retreats</a></li>
+        <li><a href="psychedelic-retreats.html">Psychedelic Retreats</a></li>
+        <li><a href="solid-man.html">The Solid Man</a></li>
+        <li><a href="camp-baserock.html">Camp Baserock</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+    <!-- Hero -->
+    <section class="therapy-hero">
+        <div style="position:relative;z-index:1;">
+            <div class="section-label reveal">How We Show Up for You</div>
+            <h1 class="section-title reveal">Therapy <em>Services</em></h1>
+            <p class="section-subtitle reveal">Different people need different containers. Some healing happens alone. Some happens face to face with the person you love. Some happens in a room full of people who finally understand. We hold space for all of it.</p>
+        </div>
+    </section>
+
+    <!-- Stat Band -->
+    <div class="stat-band stat-band--compact">
+        <div class="stat-item reveal">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Therapeutic Modalities</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">12+</div>
+            <div class="stat-label">Insurance Plans Accepted</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Service Types</div>
+        </div>
+    </div>
+
+    <!-- Conditions We Treat -->
+    <section class="section--dark therapy-section" id="conditions">
+        <div class="section-pad">
+            <div style="text-align:center;margin-bottom:2rem;" class="reveal">
+                <div class="section-label" style="color:var(--sage);">Where We Can Help</div>
+                <h2 class="section-title">You are more than what you are <em>going through</em></h2>
+                <p class="section-subtitle" style="max-width:640px;margin:0.5rem auto 0;">We see the whole person &#8212; not a diagnosis. These are the areas where we bring decades of experience, deep compassion, and a commitment to honoring your journey.</p>
+            </div>
+            <div class="conditions-grid">
+                <div class="image-card reveal" style="background-image:url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700&q=80');">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">&#127754;</div>
+                        <h4>Anxiety</h4>
+                        <p>Anxiety is not a flaw &#8212; it is your nervous system trying to protect you. We work gently with that part of you, helping your body soften, your mind quiet, and your whole system remember that it is safe to breathe, to rest, and to simply be here.</p>
+                    </div>
+                </div>
+                <div class="image-card reveal" style="background-image:url('https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=700&q=80');">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">&#127793;</div>
+                        <h4>Trauma &amp; PTSD</h4>
+                        <p>Healing from trauma is possible &#8212; and it does not have to mean reliving it. Through gentle, body-centered work, we help you release what your system has been holding and create space for peace, presence, and wholeness.</p>
+                    </div>
+                </div>
+                <div class="image-card reveal" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=80');">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">&#127749;</div>
+                        <h4>Depression</h4>
+                        <p>When life loses its color and even simple things feel heavy, something inside is asking for care. With patience and compassion, we help you reconnect with your vitality, your sense of purpose, and the light that is still there.</p>
+                    </div>
+                </div>
+                <div class="image-card reveal" style="background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700&q=80');">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">&#9889;</div>
+                        <h4>ADHD</h4>
+                        <p>Your mind works differently &#8212; and that is not a problem to fix. We help you understand your unique wiring, discover your strengths within it, and build a life that flows with who you naturally are instead of against it.</p>
+                    </div>
+                </div>
+                <div class="image-card reveal" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700&q=80');">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">&#128275;</div>
+                        <h4>Addiction</h4>
+                        <p>Recovery is not about willpower &#8212; it is about healing what was hurting in the first place. We walk beside you without judgment, helping you understand the deeper need beneath the pattern and build a life rooted in freedom and self-compassion.</p>
+                    </div>
+                </div>
+                <div class="image-card reveal" style="background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80');">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">&#128158;</div>
+                        <h4>Relationships</h4>
+                        <p>Healthy relationships start with understanding &#8212; of yourself and each other. Whether you come alone or together, we help you nurture deeper connection, strengthen communication, and create the kind of closeness where both people feel truly seen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Quote -->
+    <div class="parallax-compact" style="background-image:url('https://images.unsplash.com/photo-1475483768296-6163e8f3e7f0?w=1600&q=80');">
+        <div class="parallax-inner">
+            <p style="font-family:var(--font-display);font-size:1.6rem;font-weight:400;font-style:italic;max-width:650px;margin:0 auto;line-height:1.6;">"These pains you feel are messengers. Listen to them."</p>
+            <p style="font-size:0.8rem;margin-top:0.75rem;opacity:0.7;">&#8212; Rumi</p>
+        </div>
+    </div>
+
+    <!-- Our Therapeutic Approaches -->
+    <section class="therapy-section" id="approaches" style="background:var(--warm-white);">
+        <div class="section-pad">
+            <div style="text-align:center;margin-bottom:2rem;" class="reveal">
+                <div class="section-label">Our Approach</div>
+                <h2 class="section-title">How we <em>work</em></h2>
+                <p class="section-subtitle" style="max-width:600px;margin:0.5rem auto 0;">Every session is grounded in proven therapeutic modalities drawn from over two decades of clinical practice. We integrate multiple approaches to meet you exactly where you are.</p>
+            </div>
+            <div class="modality-grid">
+                <div class="modality-card reveal" style="background-image:url('https://images.unsplash.com/photo-1510797215324-95aa89f43c33?w=700&q=80');">
+                    <div class="modality-card-inner">
+                        <h3>Internal Family Systems (IFS)</h3>
+                        <p>IFS recognizes that we all carry different "parts" &#8212; the protector, the critic, the wounded younger self. Through this compassionate framework, you learn to understand and work with your inner system rather than against it, cultivating self-leadership and emotional wholeness.</p>
+                    </div>
+                </div>
+                <div class="modality-card reveal" style="background-image:url('https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=700&q=80');">
+                    <div class="modality-card-inner">
+                        <h3>IFS &amp; Polyvagal Theory</h3>
+                        <p>By integrating IFS with Polyvagal Theory, we work with both your inner parts and your nervous system's survival responses. This powerful combination helps you understand why your body reacts the way it does and gently guides your system back toward safety, connection, and regulation.</p>
+                    </div>
+                </div>
+                <div class="modality-card reveal" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&q=80');">
+                    <div class="modality-card-inner">
+                        <h3>Cognitive Behavioral Therapy</h3>
+                        <p>CBT helps you identify and reshape the thought patterns that drive anxiety, depression, and self-defeating behaviors. Through structured, practical techniques, you build new ways of thinking and responding that translate directly into real-life change.</p>
+                    </div>
+                </div>
+                <div class="modality-card reveal" style="background-image:url('https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=700&q=80');">
+                    <div class="modality-card-inner">
+                        <h3>Somatic Experiencing</h3>
+                        <p>Our body-based practices help you recognize and regulate emotional states physically, reducing anxiety, improving sleep, and building a felt sense of calm and presence. The body holds wisdom that the mind alone cannot access.</p>
+                    </div>
+                </div>
+                <div class="modality-card reveal" style="background-image:url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=700&q=80');">
+                    <div class="modality-card-inner">
+                        <h3>Acceptance &amp; Commitment Therapy</h3>
+                        <p>ACT teaches psychological flexibility: how to hold difficult thoughts and feelings without being controlled by them, and take action based on your values &#8212; not your anxiety. A practical, empowering approach to living fully.</p>
+                    </div>
+                </div>
+                <div class="modality-card reveal" style="background-image:url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700&q=80');">
+                    <div class="modality-card-inner">
+                        <h3>Expanded States Therapy (KAP)</h3>
+                        <p>Ketamine-Assisted Psychotherapy combines the power of expanded states of consciousness with IFS and somatic approaches, reaching the places where talk therapy stops and real transformation begins.</p>
+                        <a href="psychedelic-therapy.html" class="card-link" style="margin-top:0.5rem;display:inline-block;">Learn more &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Strip -->
+    <div class="photo-strip">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Aerial view of mountain forest" class="reveal">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80" alt="Misty forest valley" class="reveal">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Dramatic mountain peaks" class="reveal">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Sunlit mountain ridge" class="reveal">
+    </div>
+
+    <!-- Therapy Services — Split Blocks -->
+    <section class="therapy-section services-split" id="services">
+        <div class="section-pad">
+            <div style="text-align:center;margin-bottom:2rem;" class="reveal">
+                <div class="section-label">Our Services</div>
+                <h2 class="section-title">The right container for <em>your</em> healing</h2>
+            </div>
+        </div>
+
+        <!-- Individual Therapy -->
+        <div class="split-block reveal">
+            <div class="split-image" style="background-image:url('https://images.unsplash.com/photo-1696530052016-818bacc00ab0?w=900&q=80');"></div>
+            <div class="split-content">
+                <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--sage);margin-bottom:0.5rem;">One-on-One</div>
+                <h3>Individual Therapy</h3>
+                <p>This is your room. No audience, no performance, no judgment. Just the space to say what you have never said out loud, to feel what you have been holding back, and to start building the version of your life that has been waiting for you to show up for it.</p>
+                <div style="font-size:0.85rem;color:var(--stone-light);margin-top:0.75rem;">60 minutes &#8226; $150 / session</div>
+                <a href="index.html#contact" class="btn-primary" style="font-size:0.8rem;padding:0.6rem 1.4rem;margin-top:0.75rem;display:inline-block;">Schedule a Consultation</a>
+            </div>
+        </div>
+
+        <!-- Couples Therapy -->
+        <div class="split-block split-block--reverse reveal">
+            <div class="split-image" style="background-image:url('https://images.unsplash.com/photo-1527628173875-3c7bfd28ad78?w=900&q=80');"></div>
+            <div class="split-content">
+                <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--sage);margin-bottom:0.5rem;">Partners</div>
+                <h3>Couples Therapy</h3>
+                <p>The fights are never really about the dishes. Underneath every conflict is an unmet need, an old wound, a fear of being left. We slow down the spiral, help both people feel heard, and rebuild the trust that makes real intimacy possible.</p>
+                <div style="font-size:0.85rem;color:var(--stone-light);margin-top:0.75rem;">60 minutes &#8226; $150 / session</div>
+                <a href="index.html#contact" class="btn-primary" style="font-size:0.8rem;padding:0.6rem 1.4rem;margin-top:0.75rem;display:inline-block;">Schedule a Consultation</a>
+            </div>
+        </div>
+
+        <!-- Family Therapy -->
+        <div class="split-block reveal">
+            <div class="split-image" style="background-image:url('https://images.unsplash.com/photo-1609479425550-c90c41b91f0c?w=900&q=80');"></div>
+            <div class="split-content">
+                <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--sage);margin-bottom:0.5rem;">Families</div>
+                <h3>Family Therapy</h3>
+                <p>Every family has an inheritance that is not in the will &#8212; unspoken rules, survival patterns, grief that skipped a generation. We help families name what has been passed down, break cycles that no longer serve, and build something worth inheriting.</p>
+                <div style="font-size:0.85rem;color:var(--stone-light);margin-top:0.75rem;">60 minutes &#8226; $150 / session</div>
+                <a href="index.html#contact" class="btn-primary" style="font-size:0.8rem;padding:0.6rem 1.4rem;margin-top:0.75rem;display:inline-block;">Schedule a Consultation</a>
+            </div>
+        </div>
+
+        <!-- Group Therapy -->
+        <div class="split-block split-block--reverse reveal">
+            <div class="split-image" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80');"></div>
+            <div class="split-content">
+                <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--sage);margin-bottom:0.5rem;">Community</div>
+                <h3>Group Therapy</h3>
+                <p>Something shifts when you realize the person sitting across from you has felt the same shame, the same fear, the same isolation. Group work breaks the lie that you are alone in this &#8212; and builds the kind of belonging that individual therapy cannot replicate.</p>
+                <div style="font-size:0.85rem;color:var(--stone-light);margin-top:0.75rem;">60 minutes &#8226; $150 / session</div>
+                <a href="index.html#contact" class="btn-primary" style="font-size:0.8rem;padding:0.6rem 1.4rem;margin-top:0.75rem;display:inline-block;">Schedule a Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What to Expect + Logistics -->
+    <section class="section--dark therapy-section" style="padding:3.5rem 0;">
+        <div class="section-pad">
+            <div style="text-align:center;margin-bottom:2.5rem;" class="reveal">
+                <div class="section-label" style="color:var(--sage);">Getting Started</div>
+                <h2 class="section-title">What to expect when you <em>reach out</em></h2>
+                <p class="section-subtitle" style="max-width:620px;margin:0.5rem auto 0;">Starting therapy can feel like a big step. Here is how we make it simple.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:2.5rem;">
+                <div class="reveal" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:2rem 1.5rem;text-align:center;">
+                    <div style="width:48px;height:48px;border-radius:50%;background:var(--sage);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin-bottom:1rem;">1</div>
+                    <h4 style="font-family:var(--font-display);font-size:1.1rem;color:#fff;margin-bottom:0.5rem;">Free Consultation</h4>
+                    <p style="font-size:0.85rem;line-height:1.7;color:rgba(255,255,255,0.65);">A brief phone call to understand what you are going through, answer your questions, and make sure we are a good fit for each other.</p>
+                </div>
+                <div class="reveal" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:2rem 1.5rem;text-align:center;">
+                    <div style="width:48px;height:48px;border-radius:50%;background:var(--sage);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin-bottom:1rem;">2</div>
+                    <h4 style="font-family:var(--font-display);font-size:1.1rem;color:#fff;margin-bottom:0.5rem;">Your First Session</h4>
+                    <p style="font-size:0.85rem;line-height:1.7;color:rgba(255,255,255,0.65);">We get to know you &#8212; your story, your goals, what brought you here. No pressure, no rush. Just honest conversation in a safe space.</p>
+                </div>
+                <div class="reveal" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:2rem 1.5rem;text-align:center;">
+                    <div style="width:48px;height:48px;border-radius:50%;background:var(--sage);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin-bottom:1rem;">3</div>
+                    <h4 style="font-family:var(--font-display);font-size:1.1rem;color:#fff;margin-bottom:0.5rem;">Your Healing Path</h4>
+                    <p style="font-size:0.85rem;line-height:1.7;color:rgba(255,255,255,0.65);">Together we build a plan tailored to you &#8212; the right modality, the right pace, the right container. Your healing, your way.</p>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;">
+                <div class="reveal" style="background:rgba(255,255,255,0.06);border-radius:10px;padding:1.25rem;text-align:center;">
+                    <div style="font-size:1.4rem;margin-bottom:0.5rem;">&#128179;</div>
+                    <h4 style="font-family:var(--font-display);font-size:0.95rem;color:#fff;margin-bottom:0.25rem;">Insurance Accepted</h4>
+                    <p style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;">In-network with 12+ major plans for individual therapy</p>
+                </div>
+                <div class="reveal" style="background:rgba(255,255,255,0.06);border-radius:10px;padding:1.25rem;text-align:center;">
+                    <div style="font-size:1.4rem;margin-bottom:0.5rem;">&#128187;</div>
+                    <h4 style="font-family:var(--font-display);font-size:0.95rem;color:#fff;margin-bottom:0.25rem;">Telehealth Available</h4>
+                    <p style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;">Secure virtual sessions from the comfort of home</p>
+                </div>
+                <div class="reveal" style="background:rgba(255,255,255,0.06);border-radius:10px;padding:1.25rem;text-align:center;">
+                    <div style="font-size:1.4rem;margin-bottom:0.5rem;">&#128197;</div>
+                    <h4 style="font-family:var(--font-display);font-size:0.95rem;color:#fff;margin-bottom:0.25rem;">Flexible Scheduling</h4>
+                    <p style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;">Daytime and evening appointments available</p>
+                </div>
+                <div class="reveal" style="background:rgba(255,255,255,0.06);border-radius:10px;padding:1.25rem;text-align:center;">
+                    <div style="font-size:1.4rem;margin-bottom:0.5rem;">&#128274;</div>
+                    <h4 style="font-family:var(--font-display);font-size:0.95rem;color:#fff;margin-bottom:0.25rem;">Confidential &amp; Safe</h4>
+                    <p style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;">A judgment-free space held with care and respect</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section style="padding:3rem 0;background:var(--warm-white);">
+        <div class="section-pad">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;">
+                <div class="reveal">
+                    <div class="section-label">Our Practice</div>
+                    <h2 class="section-title" style="font-size:2rem;">Nestled in the <em>Pocono Mountains</em></h2>
+                    <p style="font-size:0.92rem;line-height:1.8;color:var(--stone-light);margin-top:0.75rem;">Our practice sits on a quiet stretch of Purdytown Turnpike in Lakeville, Pennsylvania &#8212; surrounded by forest, fresh air, and the kind of stillness that makes space for real work. Whether you join us in person or connect through telehealth, healing starts the moment you say yes.</p>
+                    <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:0.5rem;">
+                        <div style="font-size:0.85rem;color:var(--stone);"><strong>Address:</strong> 1258 Purdytown Turnpike, Lakeville, PA 18438</div>
+                        <div style="font-size:0.85rem;color:var(--stone);"><strong>Phone:</strong> <a href="tel:5704059475" style="color:var(--sage);text-decoration:none;">(570) 405-9475</a></div>
+                        <div style="font-size:0.85rem;color:var(--stone);"><strong>Email:</strong> <a href="mailto:mackerman@mountainsolidtherapy.com" style="color:var(--sage);text-decoration:none;">mackerman@mountainsolidtherapy.com</a></div>
+                    </div>
+                </div>
+                <div class="reveal" style="border-radius:12px;overflow:hidden;height:320px;">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Pocono Mountains landscape" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="parallax-compact" style="background-image:url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80');padding:4rem 2rem;">
+        <div class="parallax-inner" style="text-align:center;">
+            <h2 style="font-family:var(--font-display);font-size:2.2rem;font-weight:400;color:#fff;margin-bottom:0.5rem;" class="reveal">Ready to begin?</h2>
+            <p style="font-size:1rem;color:rgba(255,255,255,0.75);max-width:550px;margin:0 auto 1.5rem;line-height:1.7;" class="reveal">The first step is a conversation. Reach out for a free consultation and we'll find the right path forward together.</p>
+            <a href="index.html#contact" class="btn-primary reveal" style="font-size:0.9rem;padding:0.85rem 2rem;">Schedule a Consultation</a>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Mountain Solid <span>Healing &amp; Wellness</span></div>
+      <p class="footer-tagline">Compassionate, evidence-based therapy and immersive healing experiences in the Pocono Mountains of Pennsylvania.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="therapy-services.html">Therapy Services</a></li>
+        <li><a href="psychedelic-therapy.html">Expanded States Therapy</a></li>
+        <li><a href="psychedelic-retreats.html">Psychedelic Retreats</a></li>
+        <li><a href="solid-man.html">The Solid Man</a></li>
+        <li><a href="general-retreats.html">General Retreats</a></li>
+        <li><a href="camp-baserock.html">Camp Baserock</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>1258 Purdytown Turnpike</li>
+        <li>Lakeville, PA 18438</li>
+        <li><a href="tel:5704059475">(570) 405-9475</a></li>
+        <li><a href="mailto:mackerman@mountainsolidtherapy.com">mackerman@mountainsolidtherapy.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-copy">&copy; 2026 Mountain Solid Healing &amp; Wellness, LLC. All rights reserved. &nbsp;|&nbsp; G. Marc Ackerman, LCSW</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

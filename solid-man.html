@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Solid Man Retreat | Mountain Solid Healing & Wellness</title>
+    <meta name="description" content="A structured men's retreat built on brotherhood, vulnerability, and reclaimed strength. Clinically-informed, therapeutically-held men's retreat in the Pocono Mountains.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+/* ═══ Solid Man — Full Visual Overhaul ═══ */
+/* Zero flat dark green. Every section has life. */
+
+/* ── BASE: All forest sections default to warm sand ── */
+.section--forest {
+    background: var(--sand-light) !important;
+    color: var(--stone) !important;
+}
+.section--forest .section-label { color: var(--sage) !important; }
+.section--forest .section-label::before { background: var(--sage) !important; }
+.section--forest .section-title { color: var(--stone) !important; }
+.section--forest .section-title em { color: var(--terracotta) !important; }
+.section--forest .split-content {
+    background: var(--sand-light) !important;
+    color: var(--stone) !important;
+}
+.section--forest .split-content p { color: var(--stone-light) !important; }
+.section--forest .split-content h3 { color: var(--stone) !important; }
+
+/* ── IMAGE-BACKED SECTIONS (photo bg + dark overlay) ── */
+.gm-imgbg {
+    position: relative !important;
+    overflow: hidden !important;
+    color: var(--cream) !important;
+    background: transparent !important;
+}
+.gm-imgbg > .gm-bg {
+    position: absolute; inset: 0; z-index: 0;
+}
+.gm-imgbg > .gm-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.85);
+}
+.gm-imgbg > .gm-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(44,62,45,0.78) 0%, rgba(44,62,45,0.85) 50%, rgba(61,58,54,0.88) 100%);
+}
+.gm-imgbg > *:not(.gm-bg) { position: relative; z-index: 1; }
+.gm-imgbg .section-title { color: var(--cream) !important; }
+.gm-imgbg .section-label { color: var(--terracotta-light) !important; }
+.gm-imgbg .section-label::before { background: var(--terracotta-light) !important; }
+
+/* ── STAT BAND on image bg ── */
+.gm-imgbg .stat-band { background: rgba(0,0,0,0.12) !important; }
+
+/* ── FACILITATOR on image bg ── */
+.gm-imgbg .facilitator-block { background: rgba(0,0,0,0.12) !important; }
+.gm-imgbg .facilitator-block h3 { color: var(--cream) !important; }
+.gm-imgbg .facilitator-block .facilitator-title { color: rgba(250,248,245,0.5) !important; }
+.gm-imgbg .facilitator-block .facilitator-bio { color: rgba(250,248,245,0.65) !important; }
+
+/* ── WHO LIST on warm sand ── */
+.who-list li { color: var(--stone) !important; border-color: var(--sand) !important; }
+.who-note { color: var(--stone-light) !important; }
+
+/* ── IMAGE CARDS ── */
+.image-card-overlay h4 { color: #fff !important; }
+.image-card-overlay p { color: rgba(255,255,255,0.9) !important; }
+
+/* ── NAV LOGO: ensure contrast on dark hero ── */
+.nav--forest .nav-logo { color: var(--cream) !important; }
+.nav--forest .nav-logo span { color: var(--terracotta-light) !important; }
+.nav--forest .nav-links a { color: rgba(250,248,245,0.75) !important; }
+.nav--forest .nav-links a:hover { color: var(--cream) !important; }
+.nav--forest.scrolled .nav-logo { color: var(--cream) !important; }
+
+/* ── PARALLAX BREAK ── */
+.parallax-break::before { background: rgba(44,62,45,0.72) !important; }
+
+/* ── TESTIMONIAL on image bg ── */
+.gm-imgbg .testimonial-quote { color: var(--cream) !important; }
+.gm-imgbg .testimonial-attr { color: rgba(250,248,245,0.5) !important; }
+
+/* ── CTA on image bg ── */
+.gm-imgbg .section-subtitle { color: rgba(250,248,245,0.6) !important; }
+
+/* ── IMAGE CENTERING FIX ── */
+.split-image { background-position: center center !important; background-size: cover !important; }
+.photo-grid img { object-fit: cover; object-position: center center; }
+.image-card { background-position: center center !important; background-size: cover !important; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="nav" class="nav--forest">
+  <a href="index.html" class="nav-logo">Mountain Solid <span>Healing &amp; Wellness</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="therapy-services.html">Therapy</a></li>
+    <li><a href="psychedelic-therapy.html">Expanded States</a></li>
+    <li class="nav-dropdown">
+      <a href="general-retreats.html" class="dropdown-trigger active">Retreats &#9662;</a>
+      <ul class="dropdown-menu">
+        <li><a href="general-retreats.html">General Retreats</a></li>
+        <li><a href="psychedelic-retreats.html">Psychedelic Retreats</a></li>
+        <li><a href="solid-man.html" class="active">The Solid Man</a></li>
+        <li><a href="camp-baserock.html">Camp Baserock</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+    <!-- Hero — silhouette of man facing sunrise, contemplative and powerful -->
+    <section class="hero hero--centered" style="position:relative;min-height:85vh;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <div style="position:absolute;inset:0;z-index:0;">
+            <img src="https://images.unsplash.com/photo-1460583733118-86669aff5d47?w=1920&q=80" alt="Man standing in contemplation at sunset by the sea" style="width:100%;height:100%;object-fit:cover;">
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(44,62,45,0.65) 0%, rgba(44,62,45,0.8) 50%, rgba(44,62,45,0.95) 100%);"></div>
+        </div>
+        <div class="hero-content" style="display:block;text-align:center;max-width:800px;margin:0 auto;position:relative;z-index:1;">
+            <div class="hero-label reveal" style="color:var(--terracotta-light);">Men's Retreat Program</div>
+            <h1 class="hero-title reveal" style="color:var(--cream);">The Solid Man</h1>
+            <p class="reveal" style="font-family:var(--font-display);font-size:1.5rem;font-weight:300;font-style:italic;color:var(--terracotta-light);margin-bottom:1rem;">Breakthrough &amp; Belonging</p>
+            <p class="hero-subtitle reveal" style="color:rgba(250,248,245,0.75);">A structured men's retreat built on brotherhood, vulnerability, and reclaimed strength. This is where the armor comes off and the real man underneath steps forward.</p>
+            <div class="hero-cta reveal" style="display:flex;gap:1rem;justify-content:center;margin-top:2rem;">
+                <a href="index.html#contact" class="btn-terracotta">Apply for the Retreat</a>
+                <a href="#program" class="btn-outline-light">View Program Details</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Retreat Overview — man in contemplative therapy setting -->
+    <div class="split-block section--forest reveal">
+        <div class="split-image" style="background-image:url('https://images.pexels.com/photos/28864746/pexels-photo-28864746.png?auto=compress&cs=tinysrgb&w=900');background-position:center center;"></div>
+        <div class="split-content">
+            <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--terracotta);margin-bottom:0.75rem;">Men's Healing</div>
+            <h3>What This Retreat Is</h3>
+            <p>This is not a motivational seminar or a masculinity workshop. The Solid Man is a clinically-informed, therapeutically-held men's retreat that uses group process, somatic work, fireside circles, and guided experiences to help men break through the isolation, numbness, and performance that modern life demands — and find their way back to something real.</p>
+        </div>
+    </div>
+
+    <!-- Three Pillars — healing-themed image cards -->
+    <section class="section--forest">
+        <div class="section-pad">
+            <div class="image-card-grid">
+                <div class="image-card reveal" style="background-image:url('https://images.pexels.com/photos/7062964/pexels-photo-7062964.jpeg?auto=compress&cs=tinysrgb&w=700');background-position:center center;">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">Pillar One</div>
+                        <h4>Brotherhood</h4>
+                        <p>Men heal in the presence of other men who refuse to look away. This retreat creates the rarest thing in a man's life — a room where honesty is safe.</p>
+                    </div>
+                </div>
+                <div class="image-card reveal" style="background-image:url('https://images.pexels.com/photos/31118312/pexels-photo-31118312.jpeg?auto=compress&cs=tinysrgb&w=700');background-position:center center;">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">Pillar Two</div>
+                        <h4>Vulnerability</h4>
+                        <p>Strength without vulnerability is armor. And armor is heavy. We help men set down what they have been carrying and discover what is underneath.</p>
+                    </div>
+                </div>
+                <div class="image-card reveal" style="background-image:url('https://images.pexels.com/photos/19809233/pexels-photo-19809233.jpeg?auto=compress&cs=tinysrgb&w=700');background-position:center center;">
+                    <div class="image-card-overlay">
+                        <div class="card-tag">Pillar Three</div>
+                        <h4>Reclaimed Strength</h4>
+                        <p>Not the kind that performs. The kind that knows when to speak and when to listen. The kind that can hold grief and still stand tall.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stat Band — soft misty morning atmosphere -->
+    <section class="gm-imgbg" style="border-top:1px solid rgba(184,122,94,0.08);border-bottom:1px solid rgba(184,122,94,0.08);">
+        <div class="gm-bg"><img src="https://images.unsplash.com/photo-1485470733090-0aae1788d668?w=1600&q=80" alt="Misty lake at dawn, soft and meditative"></div>
+        <div class="stat-band">
+            <div class="stat-item reveal">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Days of Deep Work</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Men Per Retreat</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Years Clinical Experience</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number">1</div>
+                <div class="stat-label">Transformative Weekend</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Structure — warm golden light background -->
+    <section class="gm-imgbg" id="program">
+        <div class="gm-bg"><img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=1920&q=80" alt="Warm golden light filtering through trees"></div>
+        <div class="section-pad">
+            <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+                <div class="section-label">Three-Day Journey</div>
+                <h2 class="section-title">The Program</h2>
+            </div>
+        </div>
+
+        <!-- Day 1 — meditation/breathwork -->
+        <div class="split-block reveal" style="background:transparent !important;">
+            <div class="split-image" style="background-image:url('https://images.pexels.com/photos/28864749/pexels-photo-28864749.png?auto=compress&cs=tinysrgb&w=900');background-position:center center;"></div>
+            <div class="split-content" style="background:rgba(0,0,0,0.2) !important;color:var(--cream) !important;">
+                <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--terracotta-light);font-weight:300;margin-bottom:0.5rem;">Day 01</div>
+                <h3 style="color:var(--cream) !important;">Arrival &amp; Grounding</h3>
+                <p style="color:rgba(250,248,245,0.7) !important;">Welcome circle, intention-setting, breathwork, and establishing the container. We begin by creating safety and clear boundaries for the work ahead.</p>
+                <p style="opacity:0.5;font-size:0.82rem;color:rgba(250,248,245,0.5) !important;">Afternoon arrival &#8226; Welcome fire &#8226; First circle &#8226; Shared meal</p>
+            </div>
+        </div>
+
+        <!-- Day 2 — contemplative man, inner work -->
+        <div class="split-block split-block--reverse reveal" style="background:transparent !important;">
+            <div class="split-image" style="background-image:url('https://images.pexels.com/photos/28494562/pexels-photo-28494562.png?auto=compress&cs=tinysrgb&w=900');background-position:center center;"></div>
+            <div class="split-content" style="background:rgba(0,0,0,0.2) !important;color:var(--cream) !important;">
+                <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--terracotta-light);font-weight:300;margin-bottom:0.5rem;">Day 02</div>
+                <h3 style="color:var(--cream) !important;">Breaking Through</h3>
+                <p style="color:rgba(250,248,245,0.7) !important;">Somatic processing, guided therapeutic experiences, and men's circle work. This is where the real work happens — where men confront what they've been avoiding.</p>
+                <p style="opacity:0.5;font-size:0.82rem;color:rgba(250,248,245,0.5) !important;">Morning breathwork &#8226; Deep processing &#8226; Nature walk &#8226; Evening fire circle</p>
+            </div>
+        </div>
+
+        <!-- Day 3 — group connection, arms around each other -->
+        <div class="split-block reveal" style="background:transparent !important;">
+            <div class="split-image" style="background-image:url('https://images.pexels.com/photos/18303274/pexels-photo-18303274.jpeg?auto=compress&cs=tinysrgb&w=900');background-position:center center;"></div>
+            <div class="split-content" style="background:rgba(0,0,0,0.2) !important;color:var(--cream) !important;">
+                <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--terracotta-light);font-weight:300;margin-bottom:0.5rem;">Day 03</div>
+                <h3 style="color:var(--cream) !important;">Integration &amp; Brotherhood</h3>
+                <p style="color:rgba(250,248,245,0.7) !important;">Integration sessions, outdoor experience, closing fire circle, and departure. Anchoring the insights and building commitments for the journey ahead.</p>
+                <p style="opacity:0.5;font-size:0.82rem;color:rgba(250,248,245,0.5) !important;">Integration work &#8226; Outdoor challenge &#8226; Closing ceremony &#8226; Brotherhood commitments</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Image Break — calm ocean at sunrise, vast and contemplative -->
+    <div class="parallax-break" style="background-image:url('https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=1600&q=80');">
+        <div class="parallax-inner reveal">
+            <h2>This is where the armor comes off.</h2>
+            <p>When men gather with intention and courage, something ancient awakens. Not aggression. Not performance. Something deeper — the part that knows how to feel, how to connect, how to be real.</p>
+        </div>
+    </div>
+
+    <!-- Who This Retreat Serves — warm sand bg -->
+    <section class="section--forest">
+        <div class="section-pad">
+            <div class="reveal" style="text-align:center;margin-bottom:1rem;">
+                <div class="section-label">Right for You?</div>
+                <h2 class="section-title">Who This Retreat Serves</h2>
+            </div>
+
+            <ul class="who-list">
+                <li class="reveal">Men carrying unprocessed grief or anger</li>
+                <li class="reveal">Fathers who want to break generational cycles</li>
+                <li class="reveal">Men who feel isolated despite appearing successful</li>
+                <li class="reveal">Those ready to stop performing and start living</li>
+                <li class="reveal">Men in recovery seeking deeper work</li>
+            </ul>
+
+            <div class="who-note reveal">
+                <strong>Note:</strong> Pre-retreat screening required for all participants to ensure group safety and therapeutic appropriateness.
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilitator — warm soft-light background -->
+    <section class="gm-imgbg" style="position:relative;overflow:hidden;border-top:1px solid rgba(184,122,94,0.08);">
+        <div style="position:absolute;inset:0;z-index:0;">
+            <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1600&q=80" alt="Warm golden light at dawn" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.8);">
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg, rgba(44,62,45,0.8) 0%, rgba(44,62,45,0.87) 50%, rgba(61,58,54,0.9) 100%);"></div>
+        </div>
+        <div class="section-pad" style="position:relative;z-index:1;">
+            <div class="reveal" style="text-align:center;margin-bottom:2rem;">
+                <div class="section-label">Your Guides</div>
+                <h2 class="section-title" style="color:var(--cream);">The Facilitators</h2>
+            </div>
+
+            <div class="facilitator-block reveal">
+                <img src="images/marc-ackerman.jpeg" alt="Marc Ackerman, LCSW — retreat facilitator" class="facilitator-image">
+                <div>
+                    <h3>G. Marc Ackerman, LCSW</h3>
+                    <div class="facilitator-title">Licensed Clinical Social Worker</div>
+                    <p class="facilitator-bio">With over 20 years of clinical experience, Marc specializes in men's issues, trauma, addiction, and somatic healing. He understands that real healing happens when men are held with both compassion and unflinching honesty. His approach integrates clinical psychology, somatic therapy, and the wisdom of the men's work tradition.</p>
+                </div>
+            </div>
+
+            <div class="facilitator-block reveal" style="margin-top:2rem;">
+                <img src="https://integratedcareconcepts.com/wp-content/uploads/Larry_Thompson_2026-480x640.jpg" alt="Larry Thompson, LCSW — retreat facilitator" class="facilitator-image">
+                <div>
+                    <h3>Larry Thompson, MSW, LCSW</h3>
+                    <div class="facilitator-title">Licensed Clinical Social Worker &bull; Founder, Integrated Care Concepts</div>
+                    <p class="facilitator-bio">Trained at NYU's School of Social Work, Larry brings a rare integration of clinical depth and mind-body wisdom. His approach unites Zen psychology, Dialectical Behavioral Therapy, and nature-based holistic modalities — including iRest Yoga Nidra meditation and breathwork. Larry's guiding mantra, drawn from Thich Nhat Hanh — "Breathing in, I am a mountain. Breathing out, I am solid" — is woven into the very fabric of this retreat. He believes that emotions are not the enemy but vital aspects of the self reaching for regulation in the present moment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Grid — healing, connection, journey -->
+    <section class="section--forest" style="padding:2rem 0;">
+        <div class="photo-grid">
+            <img src="https://images.pexels.com/photos/14737289/pexels-photo-14737289.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Serene men looking at the sun at sunrise with outstretched arms" class="reveal" style="object-position:center center;">
+            <img src="https://images.pexels.com/photos/32929919/pexels-photo-32929919.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Three men walking and smiling together outdoors in nature" class="reveal" style="object-position:center center;">
+            <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&q=80" alt="Golden dawn light over calm water" class="reveal">
+        </div>
+    </section>
+
+    <!-- Testimonial — starry night, transcendent -->
+    <section class="gm-imgbg" style="padding:5rem 0;">
+        <div class="gm-bg"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600&q=80" alt="Starry night sky over mountains"></div>
+        <div class="section-pad reveal" style="text-align:center;">
+            <p class="testimonial-quote" style="font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2rem);font-weight:300;font-style:italic;line-height:1.6;max-width:700px;margin:0 auto;">"A man who conquers himself is greater than one who conquers a thousand men in battle."</p>
+            <p class="testimonial-attr" style="margin-top:1.5rem;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;">— The Dhammapada</p>
+        </div>
+    </section>
+
+    <!-- Final CTA — hopeful morning light, new beginning -->
+    <section class="gm-imgbg cta-section">
+        <div class="gm-bg"><img src="https://images.unsplash.com/photo-1465188162913-8fb5709d6d57?w=1600&q=80" alt="Warm morning light breaking through, new beginning"></div>
+        <div class="section-pad" style="text-align:center;padding:5rem 2rem;">
+            <h2 class="section-title reveal">Ready to Come Home to Yourself?</h2>
+            <p class="section-subtitle reveal" style="max-width:600px;margin:1rem auto 0;">The Solid Man is a limited-enrollment retreat. Early application is recommended to secure your place and participate in the pre-retreat screening process.</p>
+            <a href="index.html#contact" class="btn-terracotta reveal" style="margin-top:1.5rem;">Apply Now</a>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Mountain Solid <span>Healing &amp; Wellness</span></div>
+      <p class="footer-tagline">Compassionate, evidence-based therapy and immersive healing experiences in the Pocono Mountains of Pennsylvania.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="therapy-services.html">Therapy Services</a></li>
+        <li><a href="psychedelic-therapy.html">Expanded States Therapy</a></li>
+        <li><a href="psychedelic-retreats.html">Psychedelic Retreats</a></li>
+        <li><a href="solid-man.html">The Solid Man</a></li>
+        <li><a href="general-retreats.html">General Retreats</a></li>
+        <li><a href="camp-baserock.html">Camp Baserock</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>1258 Purdytown Turnpike</li>
+        <li>Lakeville, PA 18438</li>
+        <li><a href="tel:5704059475">(570) 405-9475</a></li>
+        <li><a href="mailto:mackerman@mountainsolidtherapy.com">mackerman@mountainsolidtherapy.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-copy">&copy; 2026 Mountain Solid Healing &amp; Wellness, LLC. All rights reserved. &nbsp;|&nbsp; G. Marc Ackerman, LCSW</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
